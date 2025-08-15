@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bônus Limitado para o Jogo de Hoje</title>
+<meta name="description" content="Pré-lander com ângulo de urgência e foco no jogo de hoje.">
+<style>
+  :root{--bg:#0d0e14;--card:#141625;--txt:#f3f4f6;--muted:#a3a7b2;--acc:#60a5fa;--alert:#ef4444}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+  .wrap{max-width:760px;margin:0 auto;padding:20px}
+  .tag{display:inline-flex;gap:8px;align-items:center;background:#1a2130;border:1px solid #253047;color:#bcd1ff;padding:6px 10px;border-radius:999px;font-size:12px}
+  .hero{margin-top:18px;background:linear-gradient(180deg,#15172a,rgba(21,23,42,.6));border:1px solid #232a3f;border-radius:20px;padding:20px}
+  .hero h1{font-size:28px;margin:8px 0 10px;line-height:1.2}
+  .hero p{margin:8px 0;color:var(--muted)}
+  .match{display:flex;gap:10px;align-items:center;margin-top:8px;color:#dbe7ff}
+  .cta{display:block;text-align:center;background:var(--acc);color:#06121f;font-weight:800;border:0;border-radius:14px;padding:16px 18px;font-size:18px;margin-top:16px;transition:transform .15s}
+  .cta:hover{transform:translateY(-1px)}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+  .card{background:var(--card);border:1px solid #20263a;border-radius:14px;padding:14px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .faq dt{font-weight:700;margin-top:8px}
+  .faq dd{margin:4px 0 8px;color:var(--muted)}
+  .deadline{display:flex;gap:8px;align-items:center;margin-top:10px;color:#ffe1e1}
+  .footer{margin-top:20px;font-size:12px;color:#8e94a3}
+  @media(min-width:700px){.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tag">🏟️ Oferta válida para o jogo de hoje</div>
+
+    <section class="hero">
+      <h1>Bônus para apostar antes do apito inicial</h1>
+      <p>Cadastre-se agora, ative a oferta e aposte no jogo de hoje. Sujeito a termos e elegibilidade.</p>
+      <div class="match">📅 Começa em: <b id="kickoff">--:--:--</b></div>
+      <div class="deadline">⏰ Oferta expira em: <b id="left">--:--</b></div>
+
+      <a class="cta" href="SEU-LINK-DE-AFILIADO-1XBET">Ativar Bônus e Apostar</a>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Mercados populares</h3>
+        <p>Resultado final, over/under, escanteios, cartões e mais. Acompanhe as odds ao vivo.</p>
+      </div>
+      <div class="card">
+        <h3>Como funciona</h3>
+        <p>1) Cadastre-se • 2) Ative a oferta • 3) Faça sua primeira aposta respeitando os termos.</p>
+      </div>
+      <div class="card">
+        <h3>Transparência</h3>
+        <p>Sem promessas de ganho. Leia as regras antes de apostar. Jogue de forma responsável (+18).</p>
+      </div>
+    </section>
+
+    <dl class="faq">
+      <dt>Há limite por tempo?</dt>
+      <dd>Sim, a oferta é por tempo limitado e vinculada ao jogo do dia.</dd>
+      <dt>Posso sacar durante o jogo?</dt>
+      <dd>Cashout pode estar disponível dependendo do mercado e das regras da casa.</dd>
+      <dt>PIX é aceito?</dt>
+      <dd>Sim, depósitos/saques via PIX podem estar disponíveis conforme sua conta e elegibilidade.</dd>
+    </dl>
+
+    <div class="footer">
+      <strong>+18. Jogue com responsabilidade.</strong> Este é um pré-lander informativo. Verifique disponibilidade no seu país e termos na operadora.
+    </div>
+  </div>
+
+<script>
+  // Simula "kickoff" em 3h a partir de agora
+  const now = new Date();
+  const kickoffDate = new Date(now.getTime() + 3*60*60*1000);
+  const fmt = n=>String(n).padStart(2,'0');
+
+  function tick(){
+    const n = new Date();
+    const diff = Math.max(0, kickoffDate - n);
+    const h = Math.floor(diff/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    document.getElementById('kickoff').textContent = `${fmt(h)}:${fmt(m)}:${fmt(s)}`;
+
+    // Oferta expira 30 min antes do jogo
+    const cutoff = Math.max(0, diff - 30*60*1000);
+    const hm = Math.floor(cutoff/60000);
+    document.getElementById('left').textContent = `${fmt(Math.floor(hm/60))}:${fmt(hm%60)}`;
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
